@@ -431,41 +431,98 @@
   .rank-link:disabled { opacity: .4; }
   .res-actions { display: flex; flex-direction: column; gap: 8px; }
 
-  /* ── 결과 화면 맨 아래: 쿠팡 파트너스 상품 안내 ──
-     결과 화면(#panelResult)에만 있고, 버튼 묶음과는 여백 + 점선 박스로 분리한다.
-     대가성 고지(ad-disclosure)는 상자 첫 줄에 접기·숨김 없이 항상 보이게 둔다. */
-  .ad-box {
+  /* ── 결과 화면 맨 아래: 쿠팡 파트너스 추천 카드 ──
+     결과 화면(#panelResult)에만 있고, 버튼 묶음과는 16px 여백으로 분리한다.
+     대가성 고지(ad-disclosure)는 카드 첫 줄에 접기·숨김 없이 항상 보이게 둔다. */
+  .ad-card {
     margin: 16px 0 0;
-    padding: 10px 12px 11px;
-    background: #f6f2e6;
-    border: 1px dashed #cdbf9d;
-    border-radius: 14px;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid #ece3d2;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .06);
     text-align: left;
   }
   .ad-disclosure {
-    margin: 0 0 7px;
-    font-size: 12.5px;
+    margin: 0 0 8px;
+    font-size: 11.5px;
     line-height: 1.45;
     font-weight: 700;
-    color: #5a4522;
+    color: #6b6050;
     word-break: keep-all;
   }
-  .ad-copy { margin: 0 0 2px; font-size: 13px; font-weight: 800; color: #6d5c39; line-height: 1.4; }
-  .ad-product { margin: 0 0 7px; font-size: 14.5px; font-weight: 900; color: #2b2a1f; line-height: 1.35; word-break: keep-all; }
-  .ad-price { color: #d9480f; font-weight: 900; margin-left: 4px; white-space: nowrap; }
-  .ad-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px 8px; flex-wrap: wrap; }
-  .ad-note { margin: 0; font-size: 11px; font-weight: 700; color: #8a7a5c; }
-  .ad-link {
-    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-    min-height: 34px; padding: 6px 13px; border-radius: 999px;
-    background: #fff; border: 1.5px solid #c9b58a; color: #5a4522;
-    font-size: 13px; font-weight: 900; text-decoration: none; white-space: nowrap;
+  .ad-body { display: flex; align-items: center; gap: 10px; }
+  .ad-thumb {
+    flex: 0 0 68px;
+    width: 68px; height: 68px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #f0e8da;
+    background: #faf6ee;
+    display: block;
+  }
+  .ad-info { flex: 1 1 auto; min-width: 0; }
+  .ad-copy { margin: 0 0 3px; font-size: 12px; font-weight: 800; color: #c2571a; line-height: 1.35; word-break: keep-all; }
+  .ad-product {
+    margin: 0 0 5px;
+    font-size: 13.5px; font-weight: 800; color: #2b2a1f; line-height: 1.3; word-break: keep-all;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .ad-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 6px; }
+  .ad-priceline { display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; white-space: nowrap; }
+  .ad-price { font-size: 15px; font-weight: 900; color: #e8590c; }
+  .ad-note { font-size: 9.5px; font-weight: 700; color: #9a8a6c; }
+  .ad-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    margin-left: auto;
+    min-height: 30px; padding: 5px 12px; border-radius: 999px;
+    background: linear-gradient(180deg, #ffa94d, #f97316);
+    color: #fff; border: none;
+    font-size: 12.5px; font-weight: 900; text-decoration: none; white-space: nowrap;
+    box-shadow: 0 2px 0 #c2540c;
     touch-action: manipulation;
   }
-  .ad-link:active { transform: translateY(1px); background: #fdf6e3; }
-  /* 결과 직후 1.1초: 버튼과 함께 상품 링크도 잠가 실수로 눌리지 않게 */
-  .ad-box.locked, .ad-box.locked .ad-link { pointer-events: none; }
-  .ad-box.locked { opacity: .45; filter: grayscale(.35); }
+  .ad-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #c2540c; }
+  /* 결과 직후 1.1초: 버튼과 함께 상품 카드 링크도 잠가 실수로 눌리지 않게 */
+  .ad-card.locked, .ad-card.locked .ad-btn { pointer-events: none; }
+  .ad-card.locked { opacity: .45; filter: grayscale(.35); }
+
+  /* ── 하루 도전 횟수 배지 · 공유 안내 ── */
+  .quota-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin: 0 auto 8px; padding: 3px 11px;
+    border-radius: 999px; background: #fff4e0; border: 1px solid #ffd8a8;
+    color: #b45309; font-size: 12.5px; font-weight: 800; line-height: 1.4;
+    white-space: nowrap;
+  }
+  .start-empty { margin: 0 0 8px; }
+  .start-empty p { margin: 0 0 8px; font-size: 13.5px; font-weight: 800; color: #b45309; line-height: 1.45; word-break: keep-all; }
+  .quota-line { margin: 0 0 6px; font-size: 12.5px; font-weight: 800; color: #5c7a45; line-height: 1.35; }
+  .quota-warn { color: #d9480f; margin-left: 4px; }
+  .quota-line.empty { color: #b45309; }
+  .share-panel { position: relative; width: min(100%, 380px); }
+  .share-close {
+    position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
+    background: #eff6e2; color: #4d613e; font-size: 15px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center; touch-action: manipulation;
+  }
+  .share-preview {
+    margin: 0 0 12px; padding: 10px 12px; border-radius: 14px; background: #eff6e2;
+    color: #2b5216; font-size: 14px; font-weight: 800; line-height: 1.45; word-break: keep-all;
+  }
+  .share-note { margin: 8px 0 0; font-size: 12px; font-weight: 700; color: #8a7a5c; }
+  .share-close2 { margin-top: 4px; }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+    max-width: calc(100vw - 32px);
+    padding: 10px 16px; border-radius: 999px;
+    background: rgba(31, 58, 18, .92); color: #fff;
+    font-size: 13.5px; font-weight: 800; line-height: 1.35; text-align: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+    z-index: 1000; word-break: keep-all;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   /* ── 순위표 패널 ── */
   .rank-panel { position: relative; width: min(100%, 420px); }
@@ -530,18 +587,24 @@
     .rank-list { gap: 2px; margin-bottom: 4px; }
     .rank-close { width: 30px; height: 30px; top: 8px; right: 8px; font-size: 14px; }
     .rank-close2 { padding: 8px 12px; font-size: 16px; }
-    /* 결과 화면 상품 안내: 작은 화면용 컴팩트 */
+    /* 결과 화면 상품 카드: 작은 화면용 컴팩트 */
     #panelResult { padding: 13px 18px 12px; }
     #panelResult .panel-emoji { font-size: 26px; margin-bottom: 2px; }
     #panelResult h2 { margin-bottom: 5px; }
     #panelResult .result-score b { font-size: 40px; }
     #panelResult .new-best { margin: 0 0 4px; }
-    .ad-box { margin-top: 14px; padding: 8px 10px 9px; border-radius: 12px; }
-    .ad-disclosure { font-size: 11.5px; margin-bottom: 5px; }
-    .ad-copy { font-size: 12px; }
-    .ad-product { font-size: 13px; margin-bottom: 5px; }
-    .ad-note { font-size: 10px; }
-    .ad-link { min-height: 30px; padding: 4px 10px; font-size: 12px; }
+    .quota-badge { font-size: 11.5px; margin-bottom: 5px; padding: 2px 9px; }
+    .quota-line { font-size: 11.5px; margin-bottom: 4px; }
+    .ad-card { margin-top: 16px; padding: 10px 12px; border-radius: 14px; }
+    .ad-disclosure { font-size: 11px; margin-bottom: 6px; }
+    .ad-copy { font-size: 11.5px; }
+    .ad-product { font-size: 13px; }
+    .ad-price { font-size: 14px; }
+    .ad-note { font-size: 9px; }
+    .ad-btn { min-height: 28px; padding: 4px 10px; font-size: 12px; }
+    .share-panel { padding: 14px 18px 12px; }
+    .share-panel .desc { margin-bottom: 8px; }
+    .share-preview { margin-bottom: 8px; padding: 7px 10px; font-size: 13px; }
   }
 
   @media (max-height: 430px) {
@@ -567,6 +630,10 @@
     #panelStart .stage-info { grid-area: info; margin: 0; }
     #panelStart .nick-row { grid-area: nick; margin: 0; }
     #panelStart #startBtn { grid-area: start; }
+    #panelStart #startEmpty { grid-area: start; margin: 0; }
+    #panelStart #startEmpty p { font-size: 11px; margin-bottom: 4px; }
+    #panelStart #startEmpty .btn { padding: 10px 12px; font-size: 15px; border-radius: 14px; }
+    #panelStart #startQuota { margin-bottom: 4px; font-size: 10.5px; padding: 1px 7px; }
     #panelStart #bestLine { grid-area: best; margin: 0; }
     #panelStart h1 { margin: 0; }
     .stage-card { padding: 4px 2px 3px; border-radius: 11px; }
@@ -604,19 +671,29 @@
     #panelResult .res-actions .btn { width: auto; flex: 1 1 0; padding: 9px 6px; font-size: 14.5px; border-radius: 12px; box-shadow: 0 4px 0 #c2540c; white-space: nowrap; }
     #panelResult .res-actions .btn.secondary { box-shadow: 0 4px 0 #cfe0b8; }
     #panelResult .res-actions .btn.ghost { flex: 0 0 auto; padding: 9px 8px; box-shadow: none; }
-    /* 결과 화면 상품 안내: 가로 화면에서는 두 칸 아래 한 줄로 컴팩트하게 */
-    #panelResult .ad-box {
+    #panelResult .quota-line { font-size: 11px; margin: 0 0 4px; }
+    /* 결과 화면 상품 카드: 가로 화면에서는 두 칸 아래 전폭으로 컴팩트하게 */
+    #panelResult .ad-card {
       grid-column: 1 / -1;
-      display: flex; align-items: center; gap: 10px;
-      margin-top: 14px; padding: 6px 10px; border-radius: 12px;
+      margin-top: 16px; padding: 8px 12px 10px; border-radius: 14px;
     }
-    #panelResult .ad-disclosure { flex: 1 1 0; min-width: 0; margin: 0; font-size: 10.5px; line-height: 1.35; }
-    #panelResult .ad-main { flex: 1.15 1 0; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-    #panelResult .ad-copy { margin: 0; font-size: 11px; }
-    #panelResult .ad-product { margin: 0; font-size: 12px; }
-    #panelResult .ad-foot { flex-wrap: nowrap; justify-content: flex-start; gap: 6px; }
-    #panelResult .ad-note { font-size: 9.5px; white-space: nowrap; }
-    #panelResult .ad-link { margin-left: auto; min-height: 28px; padding: 3px 9px; font-size: 11.5px; }
+    #panelResult .ad-disclosure { margin: 0 0 6px; font-size: 11px; }
+    #panelResult .ad-body { gap: 10px; }
+    #panelResult .ad-info {
+      display: grid; grid-template-columns: 1fr auto; column-gap: 10px; align-items: center;
+    }
+    #panelResult .ad-copy { grid-column: 1 / -1; margin: 0 0 2px; font-size: 11.5px; }
+    #panelResult .ad-product { grid-column: 1; margin: 0; font-size: 12.5px; }
+    #panelResult .ad-bottom { grid-column: 2; gap: 8px; }
+    #panelResult .ad-btn { min-height: 28px; padding: 3px 10px; font-size: 12px; }
+    #panelShare { width: min(100%, 560px); padding: 12px 18px; }
+    #panelShare .share-close { top: 6px; right: 8px; width: 28px; height: 28px; font-size: 13px; }
+    #panelShare h2 { font-size: 18px; margin-bottom: 4px; }
+    #panelShare .desc { margin-bottom: 6px; }
+    #panelShare .share-preview { margin-bottom: 8px; padding: 6px 10px; font-size: 13px; }
+    #panelShare .btn { padding: 10px 12px; font-size: 16px; }
+    #panelShare .share-note { margin-top: 4px; font-size: 11px; }
+    #panelShare .share-close2 { display: none; }
 
     /* 순위표: 두 칸으로 나눠 스크롤 없이 */
     #panelRank { width: min(100%, 640px); padding: 8px 16px 8px; }
@@ -794,6 +871,7 @@
     <div class="start-head">
       <div class="panel-emoji">🔨</div>
       <h1 id="startTitle">두더지 잡기</h1>
+      <div class="quota-badge" id="startQuota" aria-live="polite">오늘 남은 도전: 5판</div>
     </div>
     <p class="desc">단계를 골라 도전해 보세요.<br>목표 점수를 넘기면 <b>다음 단계</b>가 열려요.</p>
     <div class="stage-grid" id="stageGrid" role="radiogroup" aria-label="단계 선택"></div>
@@ -802,6 +880,10 @@
       <label for="nickInput">내 별명</label>
       <input class="nick-input" id="nickInput" type="text" maxlength="8" placeholder="나" autocomplete="off" enterkeyhint="done">
       <button class="mini-btn" id="rankBtn" type="button">🏆 순위표</button>
+    </div>
+    <div class="start-empty" id="startEmpty" hidden>
+      <p>오늘 도전을 다 썼어요!<br>친구에게 공유하면 +1판 더 할 수 있어요</p>
+      <button class="btn primary" id="startShareBtn" type="button">친구에게 공유하고 +1판</button>
     </div>
     <button class="btn primary" id="startBtn" type="button">1단계 시작하기</button>
     <p class="bestline" id="bestLine"><span id="bestStageLabel">1단계 최고</span> <b id="bestStart">0</b>점 · 전체 최고 <b id="bestOverall">0</b>점</p>
@@ -827,22 +909,30 @@
           <div class="rank-sub" id="resultRankSub">예시 기록 기준 순위예요</div>
           <button class="rank-link" id="resultRankBtn" type="button">🏆 전체 순위표 보기</button>
         </div>
+        <p class="quota-line" id="resultQuotaLine"><span id="resultQuota">오늘 남은 도전: 4판</span><span class="quota-warn" id="resultQuotaWarn" hidden>오늘 도전을 다 썼어요!</span></p>
         <div class="res-actions" id="resultActions">
+          <button class="btn primary" id="resultShareBtn" type="button" hidden>친구에게 공유하고 +1판 받기</button>
           <button class="btn primary" id="nextBtn" type="button">다음 단계 (2단계)</button>
           <button class="btn secondary" id="retryBtn" type="button">다시 하기</button>
           <button class="btn ghost" id="resultStageBtn" type="button">단계 선택</button>
         </div>
       </div>
     </div>
-    <!-- 결과 화면 맨 아래: 쿠팡 파트너스 상품 안내(다른 화면에는 없음) -->
-    <aside class="ad-box" id="adBox" aria-label="쿠팡 파트너스 상품 안내">
+    <!-- 결과 화면 맨 아래: 쿠팡 파트너스 추천 카드(다른 화면에는 없음) -->
+    <aside class="ad-card" id="adCard" aria-label="쿠팡 파트너스 추천 상품">
       <p class="ad-disclosure" id="adDisclosure">이 안내 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      <div class="ad-main">
-        <p class="ad-copy">두드리느라 손목 뻐근하시죠?</p>
-        <p class="ad-product">홈플래닛 미니 무선 전동 마사지건<span class="ad-price">11,890원</span></p>
-        <div class="ad-foot">
-          <span class="ad-note">가격은 변동될 수 있어요</span>
-          <a class="ad-link" id="adLink" href="https://link.coupang.com/a/jNi3Jg5upw" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 →</a>
+      <div class="ad-body">
+        <img class="ad-thumb" id="adThumb" src="./ad_img/1831898177.jpg" alt="홈플래닛 미니 무선 전동 마사지건 상품 사진" width="68" height="68">
+        <div class="ad-info">
+          <p class="ad-copy" id="adCopy">손목 열일했죠? 이건 어때요?</p>
+          <p class="ad-product" id="adProduct">홈플래닛 미니 무선 전동 마사지건</p>
+          <div class="ad-bottom">
+            <div class="ad-priceline">
+              <span class="ad-price" id="adPrice">11,890원</span>
+              <span class="ad-note">가격 변동 가능</span>
+            </div>
+            <a class="ad-btn" id="adLink" href="https://link.coupang.com/a/jNi3Jg5upw" target="_blank" rel="noopener noreferrer sponsored">보러 가기 →</a>
+          </div>
         </div>
       </div>
     </aside>
@@ -859,6 +949,18 @@
     <button class="btn secondary rank-close2" id="rankCloseBtn2" type="button">닫기</button>
   </section>
 
+  <!-- 친구에게 공유하고 +1판 받기 안내 화면 -->
+  <section class="panel share-panel" id="panelShare" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
+    <button class="share-close" id="shareCloseBtn" type="button" aria-label="공유 안내 닫기">✕</button>
+    <div class="panel-emoji">📣</div>
+    <h2 id="shareTitle">친구에게 공유하고 +1판 받기</h2>
+    <p class="desc" id="shareDesc">친구에게 두더지 잡기를 알려 주면 오늘 <b>+1판</b>이 더 생겨요!</p>
+    <div class="share-preview" id="sharePreview">나 0점 찍었어! 이길 수 있어?</div>
+    <button class="btn primary" id="shareNowBtn" type="button">친구에게 공유하고 +1판</button>
+    <p class="share-note" id="shareNote">오늘 공유 보너스 +5판 중 5판 남았어요</p>
+    <button class="btn ghost share-close2" id="shareCloseBtn2" type="button">닫기</button>
+  </section>
+
   <!-- 종료 안내 화면 -->
   <section class="panel bye-panel" id="panelBye" role="dialog" aria-modal="true" aria-labelledby="byeTitle" hidden>
     <div class="panel-emoji">👋</div>
@@ -867,6 +969,8 @@
     <button class="btn secondary" id="reopenBtn" type="button">다시 하기</button>
   </section>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <noscript><p style="text-align:center;padding:20px;font-weight:700">이 게임은 자바스크립트가 켜져 있어야 움직여요.</p></noscript>
 
@@ -921,6 +1025,26 @@
   const KEY_UNLOCKED = 'whack-a-mole.unlocked.v1';
   const KEY_STAGEBEST = 'whack-a-mole.stageBest.v1';
   const KEY_NICK = 'whack-a-mole.nickname.v1';
+  const KEY_PLAYS = 'whack-a-mole.plays.v1';
+
+  /* ── 하루 도전 횟수 · 친구 공유 보너스 ── */
+  const DAILY_BASE_PLAYS = 5;     // 하루 기본 도전 횟수
+  const SHARE_BONUS_PLAYS = 1;    // 친구에게 공유 1번당 +1판
+  const DAILY_BONUS_MAX = 5;      // 하루 공유 보너스 최대(+5판)
+  const SHARE_URL = 'https://today-life.github.io/mole-game/';
+
+  /* ── 결과 화면 맨 아래 쿠팡 파트너스 추천 상품(판마다 순환) ──
+     이미지는 저장소 안 ./ad_img/ 상대 경로만 쓴다(외부 핫링크 없음). */
+  const AD_PRODUCTS = [
+    { id: '1831898177', name: '홈플래닛 미니 무선 전동 마사지건', price: '11,890원',
+      copy: '손목 열일했죠? 이건 어때요?', url: 'https://link.coupang.com/a/jNi3Jg5upw', img: './ad_img/1831898177.jpg' },
+    { id: '8207134862', name: '인라이프 프렌즈 목어깨용 핫팩 30개', price: '14,700원',
+      copy: '다음 판 전에 목·어깨 잠깐 녹여요', url: 'https://link.coupang.com/a/jO0tahmLFB', img: './ad_img/8207134862.jpg' },
+    { id: '7823185878', name: '르시랑스 버라이어티 드립백 커피 세트', price: '16,600원',
+      copy: '한 판 쉬어 가는 따뜻한 한 잔', url: 'https://link.coupang.com/a/jNi2iC77Wm', img: './ad_img/7823185878.jpg' },
+    { id: '9184068664', name: '누아트 충전식 양손 손난로 6000mAh', price: '13,900원',
+      copy: '손가락 시릴 때 챙겨 두면 좋아요', url: 'https://link.coupang.com/a/jNiZKN7udE', img: './ad_img/9184068664.jpg' }
+  ];
 
   /* ── 같은 단계 기준 가상 라이벌 12명 (예시 기록) ──
      scores[i] = i+1단계에서의 예시 점수. 진짜 다른 사람 기록이 아니라 예시예요. */
@@ -950,9 +1074,13 @@
   const hintEl = $('hint');
   const overlay = $('overlay'), panelStart = $('panelStart'), panelResult = $('panelResult'), panelRank = $('panelRank'), panelBye = $('panelBye');
   const quitStartBtn = $('quitStartBtn'), reopenBtn = $('reopenBtn');
-  const startBtn = $('startBtn'), retryBtn = $('retryBtn'), nextBtn = $('nextBtn'), resultStageBtn = $('resultStageBtn');
+  const startBtn = $('startBtn'), retryBtn = $('retryBtn'), nextBtn = $('nextBtn'), resultStageBtn = $('resultStageBtn'), resultShareBtn = $('resultShareBtn');
+  const startQuotaEl = $('startQuota'), startEmptyEl = $('startEmpty'), startShareBtn = $('startShareBtn');
+  const resultQuotaEl = $('resultQuota'), resultQuotaLine = $('resultQuotaLine'), resultQuotaWarn = $('resultQuotaWarn');
+  const panelShare = $('panelShare'), shareDescEl = $('shareDesc'), sharePreviewEl = $('sharePreview'), shareNowBtn = $('shareNowBtn'), shareNoteEl = $('shareNote'), shareCloseBtn = $('shareCloseBtn'), shareCloseBtn2 = $('shareCloseBtn2');
+  const toastEl = $('toast');
   const resultActions = $('resultActions');
-  const adBox = $('adBox'), adLink = $('adLink');
+  const adCard = $('adCard'), adLink = $('adLink'), adThumb = $('adThumb'), adCopy = $('adCopy'), adProduct = $('adProduct'), adPrice = $('adPrice');
   const bestStartEl = $('bestStart'), bestOverallEl = $('bestOverall'), bestStageLabel = $('bestStageLabel');
   const resultEmojiEl = $('resultEmoji'), resultTitleEl = $('resultTitle');
   const resultScoreEl = $('resultScore'), resultDetailEl = $('resultDetail'), resultGoalEl = $('resultGoal');
@@ -983,6 +1111,35 @@
     }
   } catch (e) {}
   let nickname = (store.get(KEY_NICK) || '').trim().slice(0, 8);
+
+  /* ── 하루 도전 횟수 · 공유 보너스 저장 (한국 시간 날짜 기준으로 매일 초기화) ── */
+  function todayKey() {
+    try {
+      const s = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    } catch (e) {}
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function loadPlays() {
+    let data = null;
+    try { data = JSON.parse(store.get(KEY_PLAYS) || 'null'); } catch (e) { data = null; }
+    const today = todayKey();
+    if (!data || typeof data !== 'object' || data.date !== today) data = { date: today, usedToday: 0, bonusToday: 0 };
+    return {
+      date: today,
+      usedToday: Math.max(0, Math.min(DAILY_BASE_PLAYS + DAILY_BONUS_MAX, parseInt(data.usedToday, 10) || 0)),
+      bonusToday: Math.max(0, Math.min(DAILY_BONUS_MAX, parseInt(data.bonusToday, 10) || 0))
+    };
+  }
+  let plays = loadPlays();
+  function savePlays() { store.set(KEY_PLAYS, JSON.stringify(plays)); }
+  function ensurePlaysDate() {
+    const today = todayKey();
+    if (plays.date !== today) { plays = { date: today, usedToday: 0, bonusToday: 0 }; savePlays(); }
+  }
+  const playsRemaining = () => Math.max(0, DAILY_BASE_PLAYS + plays.bonusToday - plays.usedToday);
+  const bonusRemaining = () => Math.max(0, DAILY_BONUS_MAX - plays.bonusToday);
 
   /* ── 작은 도우미 ── */
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -1039,8 +1196,10 @@
   let elapsed = 0, lastTs = 0, rafId = 0;
   let spawnTimer = 0, lastCell = -1;
   let lastSec = -1, urgentOn = false;
-  let retryLockTimer = 0, shakeTimer = 0;
+  let retryLockTimer = 0, shakeTimer = 0, lockedMain = null;
   let rankStage = 1, rankFrom = 'start', rankScoreOverride = null;
+  let lastScore = 0, lastEnd = { cleared: false, hasNext: false }, adIndex = -1;
+  let shareFrom = 'start', shareBusy = false;
 
   const progress = () => clamp01(elapsed / S.duration);
 
@@ -1328,7 +1487,8 @@
     if (which === 'result') panelResult.scrollTop = 0;
     panelRank.hidden = which !== 'rank';
     panelBye.hidden = which !== 'bye';
-    soundBtnOverlay.hidden = which === 'rank' || which === 'bye';   // 순위표·종료 화면에서는 소리 버튼 숨김
+    panelShare.hidden = which !== 'share';
+    soundBtnOverlay.hidden = which === 'rank' || which === 'bye' || which === 'share';   // 순위표·종료·공유 화면에서는 소리 버튼 숨김
   }
   function hideOverlay() { overlay.hidden = true; }
 
@@ -1382,8 +1542,17 @@
 
   function startGame(n) {
     if (state === 'playing') return;
+    ensurePlaysDate();
+    if (playsRemaining() <= 0) {
+      // 오늘 도전을 다 썼으면 시작하지 않고 공유(+1판) 안내로 보낸다
+      openShare(panelResult.hidden ? 'start' : 'result');
+      return;
+    }
     const target = Math.max(1, Math.min(STAGES.length, n || selectedStage));
     audio();                                  // 사용자가 누른 순간이라 소리가 허용됨
+    plays.usedToday = Math.min(DAILY_BASE_PLAYS + plays.bonusToday, plays.usedToday + 1);   // 판 시작할 때마다 1판 차감
+    savePlays();
+    renderQuotaUI();
     stage = target;
     S = STAGES[stage - 1];
     selectedStage = stage;
@@ -1410,9 +1579,153 @@
     rafId = requestAnimationFrame(frame);
   }
 
-  /* 결과 화면 맨 아래 상품 안내(쿠팡 파트너스) — 버튼 잠금과 같은 1.1초 동안 함께 잠금 */
+  /* ── 하루 도전 횟수 · 공유 보너스 화면 반영 ── */
+  function applyResultActions() {
+    const rem = playsRemaining();
+    if (rem <= 0) {
+      nextBtn.hidden = true;
+      retryBtn.hidden = true;
+      resultShareBtn.hidden = false;
+    } else {
+      resultShareBtn.hidden = true;
+      nextBtn.hidden = !lastEnd.hasNext;
+      retryBtn.hidden = false;
+    }
+  }
+  function renderQuotaUI() {
+    ensurePlaysDate();
+    const rem = playsRemaining();
+    startQuotaEl.textContent = '오늘 남은 도전: ' + rem + '판';
+    startBtn.hidden = rem <= 0;
+    startEmptyEl.hidden = rem > 0;
+    resultQuotaEl.textContent = '오늘 남은 도전: ' + rem + '판';
+    resultQuotaLine.classList.toggle('empty', rem <= 0);
+    resultQuotaWarn.hidden = rem > 0;
+    applyResultActions();
+  }
+  function getResultMainBtn() {
+    if (!resultShareBtn.hidden) return resultShareBtn;
+    if (!nextBtn.hidden) return nextBtn;
+    if (!retryBtn.hidden) return retryBtn;
+    return null;
+  }
+
+  /* ── 토스트 ── */
+  function showToast(msg, ms) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove('show'), ms || 2600);
+  }
+
+  /* ── 친구에게 공유하고 +1판 받기 ── */
+  const shareScore = () => (lastScore > 0 ? lastScore : best);
+  const shareMessage = () => '나 ' + shareScore() + '점 찍었어! 이길 수 있어?';
+  function openShare(from) {
+    ensurePlaysDate();
+    shareFrom = from || 'start';
+    shareBusy = false;
+    const left = bonusRemaining();
+    sharePreviewEl.textContent = shareMessage();
+    if (left <= 0) {
+      shareDescEl.textContent = '오늘 공유 보너스(+5판)를 다 받았어요! 내일 다시 도전해 주세요.';
+      shareNowBtn.hidden = true;
+      shareNoteEl.textContent = '오늘 공유 보너스(+5판)를 모두 받았어요';
+    } else {
+      shareDescEl.innerHTML = '친구에게 두더지 잡기를 알려 주면 오늘 <b>+1판</b>이 더 생겨요!';
+      shareNowBtn.hidden = false;
+      shareNowBtn.disabled = false;
+      shareNowBtn.textContent = '친구에게 공유하고 +1판';
+      shareNoteEl.textContent = '오늘 공유 보너스 +' + DAILY_BONUS_MAX + '판 중 ' + left + '판 남았어요';
+    }
+    showPanel('share');
+  }
+  function closeShare() {
+    if (panelShare.hidden) return;
+    panelShare.hidden = true;
+    if (shareFrom === 'result') {
+      applyResultActions();
+      showPanel('result');
+    } else {
+      renderStartUI();
+      showPanel('start');
+    }
+    renderQuotaUI();
+  }
+  function grantShareBonus(kind) {
+    if (bonusRemaining() <= 0) { openShare(shareFrom); return false; }
+    plays.bonusToday = Math.min(DAILY_BONUS_MAX, plays.bonusToday + SHARE_BONUS_PLAYS);
+    savePlays();
+    renderQuotaUI();
+    showToast(kind === 'share' ? '공유 완료! +1판 받았어요 🎉' : '링크 복사 완료! 친구에게 보내면 +1판!');
+    closeShare();
+    return true;
+  }
+  function legacyCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyShareLink(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).then(() => true, () => legacyCopy(text));
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function doShare() {
+    if (shareBusy) return;
+    if (bonusRemaining() <= 0) { openShare(shareFrom); return; }
+    const payload = { title: '두더지 잡기', text: shareMessage(), url: SHARE_URL };
+    if (typeof navigator.share === 'function') {
+      // 휴대폰 기본 공유 시트: 사용자가 취소(AbortError)하지 않고 성공하면 +1판
+      shareBusy = true;
+      shareNowBtn.disabled = true;
+      try {
+        Promise.resolve(navigator.share(payload)).then(() => {
+          shareBusy = false;
+          grantShareBonus('share');
+        }, (err) => {
+          shareBusy = false;
+          shareNowBtn.disabled = false;
+          if (err && err.name === 'AbortError') { showToast('공유를 취소했어요.'); return; }
+          copyShareLink(payload.text + '\n' + payload.url).then((ok) => {
+            if (ok) grantShareBonus('copy');
+            else showToast('링크를 복사하지 못했어요. 주소를 직접 보내 주세요: ' + SHARE_URL, 4000);
+          });
+        });
+      } catch (e) {
+        shareBusy = false;
+        shareNowBtn.disabled = false;
+        showToast('공유를 열지 못했어요. 잠시 후 다시 시도해 주세요.');
+      }
+      return;
+    }
+    // 미지원 브라우저/PC: 링크 복사 + 토스트 + +1판
+    shareBusy = true;
+    shareNowBtn.disabled = true;
+    copyShareLink(payload.text + '\n' + payload.url).then((ok) => {
+      shareBusy = false;
+      shareNowBtn.disabled = false;
+      if (ok) grantShareBonus('copy');
+      else showToast('링크를 복사하지 못했어요. 주소를 직접 보내 주세요: ' + SHARE_URL, 4000);
+    });
+  }
+
+  /* 결과 화면 맨 아래 추천 카드(쿠팡 파트너스) — 버튼 잠금과 같은 1.1초 동안 함께 잠금 */
   function setAdLocked(locked) {
-    adBox.classList.toggle('locked', locked);
+    adCard.classList.toggle('locked', locked);
     if (locked) {
       adLink.setAttribute('aria-disabled', 'true');
       adLink.setAttribute('tabindex', '-1');
@@ -1422,28 +1735,54 @@
     }
   }
   adLink.addEventListener('click', (e) => {
-    if (adBox.classList.contains('locked')) { e.preventDefault(); e.stopPropagation(); }
+    if (adCard.classList.contains('locked')) { e.preventDefault(); e.stopPropagation(); }
   });
+  function renderAd() {
+    const p = AD_PRODUCTS[adIndex];
+    adThumb.src = p.img;
+    adThumb.alt = p.name + ' 상품 사진';
+    adCopy.textContent = p.copy;
+    adProduct.textContent = p.name;
+    adPrice.textContent = p.price;
+    adLink.href = p.url;
+    adLink.setAttribute('target', '_blank');
+    adLink.setAttribute('rel', 'noopener noreferrer sponsored');
+  }
+  function nextAd() {
+    adIndex = (adIndex + 1) % AD_PRODUCTS.length;   // 판마다 직전과 다른 상품으로 순환
+    renderAd();
+  }
 
   /* 결과 화면 버튼 잠금 — 끝난 직후에는 버튼이 잠시 잠겨 잘못 눌리지 않게 */
-  const resultButtons = [nextBtn, retryBtn, resultStageBtn, resultRankBtn];
+  const resultButtons = [resultShareBtn, nextBtn, retryBtn, resultStageBtn, resultRankBtn];
+  function unlockResultButtons() {
+    clearTimeout(retryLockTimer);
+    for (const b of resultButtons) b.disabled = false;
+    resultActions.classList.remove('locked');
+    if (lockedMain) {
+      lockedMain.classList.remove('locked');
+      if (lockedMain.dataset.lockLabel != null) {
+        lockedMain.textContent = lockedMain.dataset.lockLabel;
+        delete lockedMain.dataset.lockLabel;
+      }
+      lockedMain = null;
+    }
+    setAdLocked(false);
+  }
   function lockResultButtons(ms) {
     clearTimeout(retryLockTimer);
-    const mainBtn = nextBtn.hidden ? retryBtn : nextBtn;
+    if (lockedMain) unlockResultButtons();
+    const mainBtn = getResultMainBtn();
     for (const b of resultButtons) b.disabled = true;
     resultActions.classList.add('locked');
-    mainBtn.classList.add('locked');
-    mainBtn.dataset.lockLabel = mainBtn.textContent;
-    mainBtn.textContent = '잠시만요…';
+    if (mainBtn) {
+      mainBtn.classList.add('locked');
+      mainBtn.dataset.lockLabel = mainBtn.textContent;
+      mainBtn.textContent = '잠시만요…';
+    }
+    lockedMain = mainBtn;
     setAdLocked(true);
-    retryLockTimer = setTimeout(() => {
-      const btn = nextBtn.hidden ? retryBtn : nextBtn;
-      for (const b of resultButtons) b.disabled = false;
-      resultActions.classList.remove('locked');
-      btn.classList.remove('locked');
-      if (btn.dataset.lockLabel != null) btn.textContent = btn.dataset.lockLabel;
-      setAdLocked(false);
-    }, ms);
+    retryLockTimer = setTimeout(unlockResultButtons, ms);
   }
 
   function endGame() {
@@ -1511,10 +1850,13 @@
 
     // 버튼 구성
     const hasNext = cleared && stage < STAGES.length;
-    nextBtn.hidden = !hasNext;
-    if (hasNext) nextBtn.textContent = '다음 단계 (' + (stage + 1) + '단계)';
+    lastEnd = { cleared: cleared, hasNext: hasNext };
+    lastScore = score;
+    nextBtn.textContent = hasNext ? '다음 단계 (' + (stage + 1) + '단계)' : '';
     retryBtn.className = 'btn ' + (hasNext ? 'secondary' : 'primary');
     retryBtn.textContent = cleared ? '다시 하기' : '다시 도전';
+    nextAd();            // 판마다 직전과 다른 상품으로 순환
+    renderQuotaUI();     // 오늘 남은 도전 표시(0판이면 공유 버튼 강조)
 
     showPanel('result');
     lockResultButtons(CONFIG.resultLockMs);
@@ -1568,6 +1910,7 @@
     bestStageLabel.textContent = selectedStage + '단계 최고';
     bestStartEl.textContent = String(stageBest[selectedStage] || 0);
     bestOverallEl.textContent = String(best);
+    renderQuotaUI();
   }
 
   function onStageCardClick(n) {
@@ -1672,6 +2015,11 @@
     showPanel('start');
   });
   startBtn.addEventListener('click', () => startGame(selectedStage));
+  startShareBtn.addEventListener('click', () => openShare('start'));
+  resultShareBtn.addEventListener('click', () => { if (!resultShareBtn.disabled) openShare('result'); });
+  shareNowBtn.addEventListener('click', doShare);
+  shareCloseBtn.addEventListener('click', closeShare);
+  shareCloseBtn2.addEventListener('click', closeShare);
   nextBtn.addEventListener('click', () => { if (!nextBtn.disabled) startGame(stage + 1); });
   retryBtn.addEventListener('click', () => { if (!retryBtn.disabled) startGame(stage); });
   resultStageBtn.addEventListener('click', () => {
