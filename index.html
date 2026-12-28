@@ -431,6 +431,42 @@
   .rank-link:disabled { opacity: .4; }
   .res-actions { display: flex; flex-direction: column; gap: 8px; }
 
+  /* ── 결과 화면 맨 아래: 쿠팡 파트너스 상품 안내 ──
+     결과 화면(#panelResult)에만 있고, 버튼 묶음과는 여백 + 점선 박스로 분리한다.
+     대가성 고지(ad-disclosure)는 상자 첫 줄에 접기·숨김 없이 항상 보이게 둔다. */
+  .ad-box {
+    margin: 16px 0 0;
+    padding: 10px 12px 11px;
+    background: #f6f2e6;
+    border: 1px dashed #cdbf9d;
+    border-radius: 14px;
+    text-align: left;
+  }
+  .ad-disclosure {
+    margin: 0 0 7px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    font-weight: 700;
+    color: #5a4522;
+    word-break: keep-all;
+  }
+  .ad-copy { margin: 0 0 2px; font-size: 13px; font-weight: 800; color: #6d5c39; line-height: 1.4; }
+  .ad-product { margin: 0 0 7px; font-size: 14.5px; font-weight: 900; color: #2b2a1f; line-height: 1.35; word-break: keep-all; }
+  .ad-price { color: #d9480f; font-weight: 900; margin-left: 4px; white-space: nowrap; }
+  .ad-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px 8px; flex-wrap: wrap; }
+  .ad-note { margin: 0; font-size: 11px; font-weight: 700; color: #8a7a5c; }
+  .ad-link {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 34px; padding: 6px 13px; border-radius: 999px;
+    background: #fff; border: 1.5px solid #c9b58a; color: #5a4522;
+    font-size: 13px; font-weight: 900; text-decoration: none; white-space: nowrap;
+    touch-action: manipulation;
+  }
+  .ad-link:active { transform: translateY(1px); background: #fdf6e3; }
+  /* 결과 직후 1.1초: 버튼과 함께 상품 링크도 잠가 실수로 눌리지 않게 */
+  .ad-box.locked, .ad-box.locked .ad-link { pointer-events: none; }
+  .ad-box.locked { opacity: .45; filter: grayscale(.35); }
+
   /* ── 순위표 패널 ── */
   .rank-panel { position: relative; width: min(100%, 420px); }
   .rank-close {
@@ -494,6 +530,18 @@
     .rank-list { gap: 2px; margin-bottom: 4px; }
     .rank-close { width: 30px; height: 30px; top: 8px; right: 8px; font-size: 14px; }
     .rank-close2 { padding: 8px 12px; font-size: 16px; }
+    /* 결과 화면 상품 안내: 작은 화면용 컴팩트 */
+    #panelResult { padding: 13px 18px 12px; }
+    #panelResult .panel-emoji { font-size: 26px; margin-bottom: 2px; }
+    #panelResult h2 { margin-bottom: 5px; }
+    #panelResult .result-score b { font-size: 40px; }
+    #panelResult .new-best { margin: 0 0 4px; }
+    .ad-box { margin-top: 14px; padding: 8px 10px 9px; border-radius: 12px; }
+    .ad-disclosure { font-size: 11.5px; margin-bottom: 5px; }
+    .ad-copy { font-size: 12px; }
+    .ad-product { font-size: 13px; margin-bottom: 5px; }
+    .ad-note { font-size: 10px; }
+    .ad-link { min-height: 30px; padding: 4px 10px; font-size: 12px; }
   }
 
   @media (max-height: 430px) {
@@ -556,6 +604,19 @@
     #panelResult .res-actions .btn { width: auto; flex: 1 1 0; padding: 9px 6px; font-size: 14.5px; border-radius: 12px; box-shadow: 0 4px 0 #c2540c; white-space: nowrap; }
     #panelResult .res-actions .btn.secondary { box-shadow: 0 4px 0 #cfe0b8; }
     #panelResult .res-actions .btn.ghost { flex: 0 0 auto; padding: 9px 8px; box-shadow: none; }
+    /* 결과 화면 상품 안내: 가로 화면에서는 두 칸 아래 한 줄로 컴팩트하게 */
+    #panelResult .ad-box {
+      grid-column: 1 / -1;
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 14px; padding: 6px 10px; border-radius: 12px;
+    }
+    #panelResult .ad-disclosure { flex: 1 1 0; min-width: 0; margin: 0; font-size: 10.5px; line-height: 1.35; }
+    #panelResult .ad-main { flex: 1.15 1 0; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    #panelResult .ad-copy { margin: 0; font-size: 11px; }
+    #panelResult .ad-product { margin: 0; font-size: 12px; }
+    #panelResult .ad-foot { flex-wrap: nowrap; justify-content: flex-start; gap: 6px; }
+    #panelResult .ad-note { font-size: 9.5px; white-space: nowrap; }
+    #panelResult .ad-link { margin-left: auto; min-height: 28px; padding: 3px 9px; font-size: 11.5px; }
 
     /* 순위표: 두 칸으로 나눠 스크롤 없이 */
     #panelRank { width: min(100%, 640px); padding: 8px 16px 8px; }
@@ -773,6 +834,18 @@
         </div>
       </div>
     </div>
+    <!-- 결과 화면 맨 아래: 쿠팡 파트너스 상품 안내(다른 화면에는 없음) -->
+    <aside class="ad-box" id="adBox" aria-label="쿠팡 파트너스 상품 안내">
+      <p class="ad-disclosure" id="adDisclosure">이 안내 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <div class="ad-main">
+        <p class="ad-copy">두드리느라 손목 뻐근하시죠?</p>
+        <p class="ad-product">홈플래닛 미니 무선 전동 마사지건<span class="ad-price">11,890원</span></p>
+        <div class="ad-foot">
+          <span class="ad-note">가격은 변동될 수 있어요</span>
+          <a class="ad-link" id="adLink" href="https://link.coupang.com/a/jNi3Jg5upw" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 →</a>
+        </div>
+      </div>
+    </aside>
   </section>
 
   <!-- 순위표 화면 -->
@@ -879,6 +952,7 @@
   const quitStartBtn = $('quitStartBtn'), reopenBtn = $('reopenBtn');
   const startBtn = $('startBtn'), retryBtn = $('retryBtn'), nextBtn = $('nextBtn'), resultStageBtn = $('resultStageBtn');
   const resultActions = $('resultActions');
+  const adBox = $('adBox'), adLink = $('adLink');
   const bestStartEl = $('bestStart'), bestOverallEl = $('bestOverall'), bestStageLabel = $('bestStageLabel');
   const resultEmojiEl = $('resultEmoji'), resultTitleEl = $('resultTitle');
   const resultScoreEl = $('resultScore'), resultDetailEl = $('resultDetail'), resultGoalEl = $('resultGoal');
@@ -1251,6 +1325,7 @@
     overlay.hidden = false;
     panelStart.hidden = which !== 'start';
     panelResult.hidden = which !== 'result';
+    if (which === 'result') panelResult.scrollTop = 0;
     panelRank.hidden = which !== 'rank';
     panelBye.hidden = which !== 'bye';
     soundBtnOverlay.hidden = which === 'rank' || which === 'bye';   // 순위표·종료 화면에서는 소리 버튼 숨김
@@ -1335,6 +1410,21 @@
     rafId = requestAnimationFrame(frame);
   }
 
+  /* 결과 화면 맨 아래 상품 안내(쿠팡 파트너스) — 버튼 잠금과 같은 1.1초 동안 함께 잠금 */
+  function setAdLocked(locked) {
+    adBox.classList.toggle('locked', locked);
+    if (locked) {
+      adLink.setAttribute('aria-disabled', 'true');
+      adLink.setAttribute('tabindex', '-1');
+    } else {
+      adLink.removeAttribute('aria-disabled');
+      adLink.removeAttribute('tabindex');
+    }
+  }
+  adLink.addEventListener('click', (e) => {
+    if (adBox.classList.contains('locked')) { e.preventDefault(); e.stopPropagation(); }
+  });
+
   /* 결과 화면 버튼 잠금 — 끝난 직후에는 버튼이 잠시 잠겨 잘못 눌리지 않게 */
   const resultButtons = [nextBtn, retryBtn, resultStageBtn, resultRankBtn];
   function lockResultButtons(ms) {
@@ -1345,12 +1435,14 @@
     mainBtn.classList.add('locked');
     mainBtn.dataset.lockLabel = mainBtn.textContent;
     mainBtn.textContent = '잠시만요…';
+    setAdLocked(true);
     retryLockTimer = setTimeout(() => {
       const btn = nextBtn.hidden ? retryBtn : nextBtn;
       for (const b of resultButtons) b.disabled = false;
       resultActions.classList.remove('locked');
       btn.classList.remove('locked');
       if (btn.dataset.lockLabel != null) btn.textContent = btn.dataset.lockLabel;
+      setAdLocked(false);
     }, ms);
   }
 
