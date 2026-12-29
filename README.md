@@ -1,7 +1,8 @@
 # 🔨 두더지 잡기
 
 휴대폰·PC 브라우저에서 바로 하는 두더지 잡기 게임입니다.
-`index.html` 파일 하나(+ `ad_img/` 상품 사진 4장)로 끝나고, 외부 라이브러리·추적 스크립트 없이 동작합니다.
+`index.html` 파일 하나(+ `ad_img/` 상품 사진 4장)로 끝나고, 외부 라이브러리 없이 동작합니다.
+아래 `molegame-bungeo-9m2p` 아바쿠스 카운터 외에는 추적 스크립트가 없습니다.
 결과 화면 맨 아래에만 쿠팡 파트너스 추천 카드(대가성 고지 포함, 판마다 4개 상품 순환)가 있습니다.
 
 ## 즐겨 보기
@@ -29,6 +30,16 @@
 - 끝난 직후 1.1초 동안 버튼과 함께 카드 링크 잠금
 
 이 저장소는 운세·궁합 사이트(`today-life/today-life.github.io`)와 완전히 분리된 테스트용 저장소입니다.
+
+## 방문·게임 집계 (아바쿠스 · 별도 네임스페이스)
+- 운세·궁합(`todaylife-bungeo-7f3k`)과 완전히 분리된 **`molegame-bungeo-9m2p`** 에만 집계합니다(한국 시간 `YYYY-MM-DD` 기준).
+- 페이지 열기: `total` · `d-YYYY-MM-DD` · `ref-<유입경로>` (`direct`, `threads`, `instagram`, `naver`, `google`, `daumkakao`, `other`)
+- 판 시작(`startGame` 실제 시작): `plays-total` · `plays-YYYY-MM-DD`
+- 친구 공유 성공(보상 지급): `share-total` · `share-YYYY-MM-DD`
+- 쿠팡 상품 카드 클릭(1.1초 잠금 해제 후 정상 클릭만): `clt-c` · `cld-YYYY-MM-DD` · `cl-c-<상품코드 소문자>`
+  - `jni3jg5upw` 마사지건 · `jo0tahmlfb` 목어깨 핫팩 · `jni2ic77wm` 드립백 커피 · `jnizkn7ude` 손전로
+- 주인 기기 제외: `https://today-life.github.io/mole-game/?me=1` 을 한 번 열면 그 브라우저는 세지 않음(`mg_me='1'`, `?me=0` 이면 해제)
+- 집계 요청은 실패·차단돼도 게임이 멈추지 않게 모두 `try/catch`로 삼킵니다.
 
 ## 보호 · 저작권
 - 공식 주소(`https://today-life.github.io/mole-game/`)에서만 실행되도록 주소 잠금과 코드 보호(압축·난독화)를 적용한 빌드본입니다.
