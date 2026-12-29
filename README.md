@@ -37,7 +37,7 @@
 - 판 시작(`startGame` 실제 시작): `plays-total` · `plays-YYYY-MM-DD`
 - 친구 공유 성공(보상 지급): `share-total` · `share-YYYY-MM-DD`
 - 쿠팡 상품 카드 클릭(1.1초 잠금 해제 후 정상 클릭만): `clt-c` · `cld-YYYY-MM-DD` · `cl-c-<상품코드 소문자>`
-  - `jni3jg5upw` 마사지건 · `jo0tahmlfb` 목어깨 핫팩 · `jni2ic77wm` 드립백 커피 · `jnizkn7ude` 손전로
+  - `js4yudd4de` 카카오프렌즈 탁상 캘린더 · `jo0tahmlfb` 목어깨 핫팩 · `jni2ic77wm` 드립백 커피 · `jnizkn7ude` 손전로
 - 주인 기기 제외: `https://today-life.github.io/mole-game/?me=1` 을 한 번 열면 그 브라우저는 세지 않음(`mg_me='1'`, `?me=0` 이면 해제)
 - 집계 요청은 실패·차단돼도 게임이 멈추지 않게 모두 `try/catch`로 삼킵니다.
 
